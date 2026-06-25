@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Student Portal{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>Dashboard</h2>
+    <p class="muted">Quick overview of student data.</p>
+
+    <div class="stats-grid">
+        <article class="stat-card">
+            <h3>Total Students</h3>
+            <p>{{ stats.total_students }}</p>
+        </article>
+        <article class="stat-card">
+            <h3>Courses Offered</h3>
+            <p>{{ stats.unique_courses }}</p>
+        </article>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Recent Students</h2>
+        <a class="btn" href="{{ url_for('students_list') }}">View All</a>
+    </div>
+
+    {% if recent_students %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in recent_students %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>
+                        <a href="{{ url_for('student_detail', student_id=student.id) }}">
+                            {{ student.first_name }} {{ student.last_name }}
+                        </a>
+                    </td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.course or '-' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>No students registered yet. <a href="{{ url_for('register_student') }}">Register the first student.</a></p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Register Student | Student Portal{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+    <h2>Register Student</h2>
+    <form method="post" novalidate>
+        <div class="grid two-col">
+            <label>
+                First Name
+                <input type="text" name="first_name" required value="{{ form_data.get('first_name', '') }}">
+            </label>
+            <label>
+                Last Name
+                <input type="text" name="last_name" required value="{{ form_data.get('last_name', '') }}">
+            </label>
+        </div>
+
+        <label>
+            Email
+            <input type="email" name="email" required value="{{ form_data.get('email', '') }}">
+        </label>
+
+        <div class="grid two-col">
+            <label>
+                Date of Birth
+                <input type="date" name="date_of_birth" value="{{ form_data.get('date_of_birth', '') }}">
+            </label>
+            <label>
+                Enrollment Date
+                <input type="date" name="enrollment_date" value="{{ form_data.get('enrollment_date', '') }}">
+            </label>
+        </div>
+
+        <div class="grid two-col">
+            <label>
+                Course
+                <input type="text" name="course" value="{{ form_data.get('course', '') }}">
+            </label>
+            <label>
+                Phone
+                <input type="tel" name="phone" pattern="[0-9+\-()\s]{7,20}" value="{{ form_data.get('phone', '') }}">
+            </label>
+        </div>
+
+        <button type="submit" class="btn">Register Student</button>
+    </form>
+</section>
+{% endblock %}
