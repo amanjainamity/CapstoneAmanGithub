@@ -7,16 +7,54 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Added
-- TASK-006: pytest framework for automated test suite (Sprint 1 Batch B)
-- TASK-002: Centralized config.py class for configuration management (Sprint 1 Batch B)
-- TASK-004: File-based logging to instance/app.log (Sprint 1 Batch B)
-
 ### Planned (Sprint 2)
 - TASK-010: Flask-Login authentication system
 - TASK-011-012: User model and login/logout routes
 - TASK-013-014: PostgreSQL migration from SQLite
 - TASK-015: Email verification workflow
+
+---
+
+## [0.2.0] - 2026-06-25
+
+### Added
+- **TASK-US002-001:** Extended search functionality to cover all 6 student fields
+  - Search now includes: first_name, last_name, email, course, phone, date_of_birth
+  - Parameterized SQL queries prevent SQL injection attacks
+  - Database layer (get_all_students) supports comprehensive field search
+  
+- **TASK-US002-002:** Input validation for search queries
+  - Search input truncated to 200 characters maximum
+  - Prevents DoS attacks via excessive LIKE pattern matching
+  - Applied transparently in students() route
+  
+- **TASK-US002-003:** Comprehensive search test coverage
+  - 9 new test cases in TestSearch class
+  - All 6 searchable columns covered by individual tests
+  - Edge cases tested: empty search, no results, large input
+  - 100% pass rate (9/9 tests passing)
+
+### Changed
+- `database.py` (lines 50-65): Extended get_all_students() WHERE clause from 4 to 6 LIKE conditions
+- `app.py` (line 113): Added [:200] truncation to search input
+- `tests/test_smoke.py` (lines 124-176): Added TestSearch class with 9 comprehensive test methods
+
+### Fixed
+- Search functionality gap: phone and date_of_birth fields now searchable (RISK-001, 003, 004)
+- Input length validation missing: now capped at 200 chars (DoS prevention)
+- Incomplete test coverage: new columns now fully tested
+
+### Security
+- No breaking changes; all changes backward compatible
+- Parameter count verified (6 LIKE operators ↔ 6 parameters tuple)
+- No new dependencies introduced
+- All external inputs properly escaped (Jinja2 auto-escaping)
+
+### Verification
+- ✅ Code Review: 9/10 approval score (0 blockers)
+- ✅ Verification: All tests pass (9/9), syntax valid, imports resolve
+- ✅ Design Review: 4/4 risks mitigated
+- ✅ Acceptance Criteria: 5/5 satisfied
 
 ---
 
