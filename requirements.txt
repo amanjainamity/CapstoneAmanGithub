@@ -1,0 +1,8 @@
+# Python dependencies for Student Registration System
+Flask==3.1.3
+Jinja2==3.1.2
+Werkzeug==3.1.3
+python-dotenv==1.0.1
+pip-audit==2.6.6
+safety==3.0.1
+pytest==8.3.2
