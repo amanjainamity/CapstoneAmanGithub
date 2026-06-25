@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Detail | Student Portal{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+    <h2>Student #{{ student.id }}</h2>
+    <p class="muted">View and update student information.</p>
+
+    <form method="post" action="{{ url_for('edit_student', student_id=student.id) }}" novalidate>
+        <div class="grid two-col">
+            <label>
+                First Name
+                <input type="text" name="first_name" required value="{{ student.first_name }}">
+            </label>
+            <label>
+                Last Name
+                <input type="text" name="last_name" required value="{{ student.last_name }}">
+            </label>
+        </div>
+
+        <label>
+            Email
+            <input type="email" name="email" required value="{{ student.email }}">
+        </label>
+
+        <div class="grid two-col">
+            <label>
+                Date of Birth
+                <input type="date" name="date_of_birth" value="{{ student.date_of_birth or '' }}">
+            </label>
+            <label>
+                Enrollment Date
+                <input type="date" name="enrollment_date" value="{{ student.enrollment_date or '' }}">
+            </label>
+        </div>
+
+        <div class="grid two-col">
+            <label>
+                Course
+                <input type="text" name="course" value="{{ student.course or '' }}">
+            </label>
+            <label>
+                Phone
+                <input type="tel" name="phone" pattern="[0-9+\-()\s]{7,20}" value="{{ student.phone or '' }}">
+            </label>
+        </div>
+
+        <div class="actions-row">
+            <button type="submit" class="btn">Save Changes</button>
+            <a class="btn-secondary" href="{{ url_for('students_list') }}">Back to List</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
