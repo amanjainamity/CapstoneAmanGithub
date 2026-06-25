@@ -1,0 +1,46 @@
+# GitHub Configuration for Pull Request Agent
+# This file stores repository and authentication settings
+
+# Repository Configuration
+repository:
+  owner: "aman-jain"              # GitHub username or organization
+  name: "student-registration-system"  # Repository name
+  url: "https://github.com/aman-jain/student-registration-system"
+  local_path: "."                 # Local repository path (relative to project root)
+  default_branch: "main"          # Default target branch for PRs
+
+# GitHub Authentication
+authentication:
+  # Token source: Use environment variable (recommended for security)
+  # Options: "env_var" or "config_file"
+  method: "env_var"
+  token_env_var: "GITHUB_TOKEN"   # Name of environment variable storing GitHub token
+  
+  # Alternative: Token stored in config (NOT recommended for production)
+  # Uncomment only if token_env_var method fails
+  # token: "ghp_xxxxxxxxxxxxx"
+
+# GitHub CLI Configuration
+gh_cli:
+  enabled: true                   # Use GitHub CLI (gh) for PR operations
+  config_dir: "~/.config/gh"      # GitHub CLI config directory
+  hostname: "github.com"          # GitHub hostname
+
+# Workflow Settings
+workflow:
+  pr_draft_mode: true             # Create PRs in draft mode by default
+  auto_approve_after_review: false # Do NOT auto-approve; require human gate
+  auto_merge_to_main: false       # Do NOT auto-merge; require human approval
+  cleanup_branch_after_merge: true # Delete branch after successful merge
+
+# API Endpoints (for reference)
+api:
+  base_url: "https://api.github.com"
+  repos_endpoint: "/repos/{owner}/{repo}"
+  pulls_endpoint: "/repos/{owner}/{repo}/pulls"
+
+# Logging
+logging:
+  enabled: true
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+  file: ".github/logs/pull-request-agent.log"
